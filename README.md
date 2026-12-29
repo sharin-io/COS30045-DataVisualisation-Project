@@ -6,9 +6,21 @@
 
 An interactive D3.js analysis of ASEAN life expectancy, birth rates, and population. The dashboard uses maps, heatmaps, and charts to compare health indicators across 10 Southeast Asian countries.
 
-Live site: https://sharin-io.github.io/COS30045-DataVisualisation-Project/
+🔗 Live site: [sharin-io.github.io/COS30045-DataVisualisation-Project](https://sharin-io.github.io/COS30045-DataVisualisation-Project/)
 
 COS30045 Data Visualisation, Swinburne University of Technology, 2024.
+
+## Contents
+
+- [About the project](#about-the-project)
+- [Preview](#preview)
+- [Data](#data)
+- [Charts](#charts)
+- [Key findings](#key-findings)
+- [Features](#features)
+- [Development process](#development-process)
+- [Run locally](#run-locally)
+- [Team](#team)
 
 ## About the project
 
@@ -30,6 +42,20 @@ Countries: Brunei, Cambodia, Indonesia, Laos, Malaysia, Myanmar, Philippines, Si
 - Policymakers, for healthcare and demographic planning
 - Researchers, for regional health and population analysis
 - General public, for a clearer view of ASEAN health trends
+
+## Preview
+
+Birth-rate map
+
+![ASEAN birth-rate choropleth map](chartpic/map.png)
+
+Life expectancy heatmap
+
+![Total life expectancy heatmap, 2013-2022](chartpic/total-heatmap.png)
+
+Population circle pack
+
+![ASEAN population circle pack chart](chartpic/population.png)
 
 ## Data
 
@@ -64,6 +90,13 @@ Additional sources:
 | `html/POP.html` | Circle pack | Compare population size and growth |
 
 `index.html` is the landing page, with chart previews and key insights.
+
+## Features
+
+- Hover tooltips on the charts and map
+- Year slider and play control on the birth-rate map
+- Map zoom and country search, including small countries such as Singapore
+- Chart notes and key observations on each analysis page
 
 ## Key findings
 
@@ -129,7 +162,7 @@ Additional sources:
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000
+Open [http://localhost:8000](http://localhost:8000)
 
 ## Team
 
