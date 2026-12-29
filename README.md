@@ -4,74 +4,99 @@
 [![GitHub issues](https://img.shields.io/github/issues/sharin-io/COS30045-DataVisualisation-Project)](https://github.com/sharin-io/COS30045-DataVisualisation-Project/issues)
 ![Project Status](https://img.shields.io/badge/Status-Completed-brightgreen)
 
-Interactive D3.js visualization of life expectancy, birth rates, and population across ASEAN countries. The site uses maps, heatmaps, and charts built from OECD, World Bank, and related public datasets.
+A data analysis and visualization project on ASEAN life expectancy, birth rates, and population. The dashboard uses maps, heatmaps, and charts to compare health and demographic indicators across 10 Southeast Asian countries.
 
 Built by students at Swinburne University of Technology for COS30045 Data Visualisation.
 
 Live site: https://sharin-io.github.io/COS30045-DataVisualisation-Project/
 
-## About the project
+## Analysis objective
 
-The project presents ASEAN health and demographic trends for policymakers, researchers, and the general public. Static tables made it difficult to compare countries or see change over time, so the site uses interactive views instead.
+The goal is to turn public health and demographic tables into a form that policymakers, researchers, and the public can compare quickly.
 
-The visualization covers:
+The analysis asks:
 
-- Total life expectancy, 2013-2022
-- Male and female life expectancy, 2013-2022
-- Birth rates, 1990-2023
-- Population and growth across ASEAN countries
+- How does life expectancy differ across ASEAN countries, and how did it change from 2013 to 2022?
+- Where are male and female life expectancy patterns different?
+- How have birth rates moved from 1990 to 2023?
+- How is population distributed, and which countries grew fastest from 2003 to 2023?
 
-Countries included: Brunei, Cambodia, Indonesia, Laos, Malaysia, Myanmar, Philippines, Singapore, Thailand, and Vietnam.
-
-## Target audience
-
-- Policymakers, for healthcare and demographic planning
-- Researchers, for regional health and population analysis
-- General public, for a clearer view of ASEAN health trends
+Countries in scope: Brunei, Cambodia, Indonesia, Laos, Malaysia, Myanmar, Philippines, Singapore, Thailand, and Vietnam.
 
 ## Data sources
 
-Primary:
+Primary source:
 
-- OECD Health Statistics: life expectancy, healthcare, and demographic statistics
+- OECD Health Statistics, used for life expectancy and related health indicators
 
-Additional:
+Supporting sources:
 
-- World Bank: Life Expectancy at Birth, Total (Years) - ASEAN
-- Statista: Life Expectancy in ASEAN Countries
-- Macrotrends: Life Expectancy in ASEAN Countries
+- World Bank, Life Expectancy at Birth, Total (Years)
+- Statista and Macrotrends, ASEAN life expectancy series
 - ASEAN population and demographic data
 
-Map geometry is stored locally in `asia.geojson`. The original map file omitted Singapore; the boundaries were reconstructed so Singapore and Malaysia render correctly. Birth-rate values are joined to the map from `data/BR.csv`.
+Local analysis files:
 
-## Visualizations
+| File | Grain | Measure | Period |
+|---|---|---|---|
+| `data/LET.csv` | Country-year | Total life expectancy (years) | 2013-2022 |
+| `data/LEM.csv` | Country-year | Male life expectancy (years) | 2013-2022 |
+| `data/LEF.csv` | Country-year | Female life expectancy (years) | 2013-2022 |
+| `data/BR.csv` | Country-year | Birth rate | 1990-2023 |
+| `data/POP.csv` | Country-year | Population | 2003-2023 |
+| `asia.geojson` | Country polygon | Map geometry, including Singapore | Current boundaries |
 
-| Page | Chart | What it shows |
-|---|---|---|
-| `index.html` | Landing page | Overview, embedded charts, gender analysis links, and key insights |
-| `html/LET.html` | Heatmap | Total life expectancy by country and year, with hover tooltips |
-| `html/LEM.html` | Radial chart | Male life expectancy trends |
-| `html/LEF.html` | Line chart | Female life expectancy trends |
-| `html/POP.html` | Circle pack | Population size grouped by country tier, with growth-rate tooltips |
-| `html/BR.html` | Choropleth map | Birth rates by year, with slider, play control, zoom, and country search |
+## Data preparation notes
 
-The landing page also embeds a birth-rate map preview, the life-expectancy heatmap, and the population chart.
+- Life expectancy files use `NA` or `-` for missing country-year values. The heatmap skips those cells instead of treating them as zero.
+- Philippines total life expectancy is present only for 2015. Thailand total life expectancy is present for 2016-2020.
+- Birth-rate records use ISO-style country codes (`BRN`, `SGP`, and so on) and are joined to map features by country id.
+- The original GeoJSON omitted Singapore. The boundaries were reconstructed so Singapore and Malaysia appear on the choropleth. Singapore remains a small polygon on a full regional view, so the map supports zoom and country search.
+- Population and life expectancy charts are built for comparison, not for forecasting.
 
-## Interactions
+## Methods and views
 
-- Hover tooltips on charts and the map
-- Year slider and play/pause animation on the birth-rate map
-- Map zoom and click-to-focus for small countries such as Singapore
-- Country search on the birth-rate page
-- Intro guidance and chart notes on the detail pages
+| View | Analytical use |
+|---|---|
+| Life expectancy heatmap | Compare countries and years in one matrix; colour bands mark below 70, 70-75, and above 75 years |
+| Male radial chart | Show male life expectancy patterns by country |
+| Female line chart | Track female life expectancy over time |
+| Birth-rate choropleth | Map fertility levels by year, with a 1990-2023 slider |
+| Population circle pack | Compare relative population size and growth rate |
 
-## Technologies
+These views support ranking, trend checks, missing-data awareness, and geographic comparison. They do not replace official statistical releases.
 
-- D3.js v7 for charts and the choropleth map
-- HTML and CSS for page structure and styling
-- Tailwind CSS (CDN) on the landing page
-- JavaScript for data loading, filtering, and interaction
-- CSV and GeoJSON for local data
+## Findings from the project tables
+
+Life expectancy:
+
+- Singapore remains the highest in the total series, at 82.4 years in 2013 and 83.0 years in 2022.
+- In 2022, total life expectancy is 76.4 in Brunei, 73.6 in Vietnam, 73.3 in Cambodia, 71.9 in Indonesia, 67.1 in Myanmar, and 67.0 in Laos.
+- Female life expectancy is higher than male life expectancy in every country with comparable 2022 values. Singapore is 85.2 for females and 80.7 for males.
+
+Birth rates:
+
+- Every ASEAN country in `data/BR.csv` has a lower birth rate in 2023 than in 1990.
+- The steepest declines include Cambodia (46.37 to 20.75), Laos (42.49 to 21.27), and the Philippines (34.52 to 16.02).
+- Singapore and Thailand are already near 8 births per 1,000 people in 2023 (8.20 and 8.24).
+
+Population:
+
+- Indonesia is the largest population in the 2023 extract, at about 281.2 million.
+- From 2003 to 2023, Malaysia grew by 42.3 percent and Singapore by 39.9 percent. Thailand grew by 10.5 percent, the slowest change in this table.
+
+## Limitations
+
+- Coverage is uneven. Some life expectancy years are missing, especially for the Philippines and Thailand.
+- Source tables were compiled from public OECD, World Bank, and related series; definitions and update cycles can differ by publisher.
+- The dashboard is descriptive. It does not estimate causal effects of policy, healthcare spending, or COVID-19.
+- Landing-page summary cards are presentation values and should not be used as calculated regional totals.
+
+## Tools
+
+- D3.js v7 for the heatmap, charts, and choropleth
+- HTML, CSS, and JavaScript for the analysis pages
+- CSV and GeoJSON for the analysis extracts
 - GitHub for version control
 
 ## File structure
@@ -80,38 +105,17 @@ The landing page also embeds a birth-rate map preview, the life-expectancy heatm
 .
 ├── index.html
 ├── asia.geojson
-├── html/
-│   ├── BR.html
-│   ├── LET.html
-│   ├── LEM.html
-│   ├── LEF.html
-│   └── POP.html
-├── script/
-│   ├── BR.js
-│   ├── LET.js
-│   ├── LEM.js
-│   ├── LEF.js
-│   └── POP.js
-├── data/
-│   ├── BR.csv
-│   ├── LET.csv
-│   ├── LEM.csv
-│   ├── LEF.csv
-│   └── POP.csv
+├── html/          # analysis pages
+├── script/        # D3.js chart logic
+├── data/          # CSV extracts
 ├── style/
-│   ├── main.css
-│   ├── BR.css
-│   ├── LE.css
-│   ├── POP.css
-│   └── HF.css
-├── chartpic/
 ├── README.md
 └── LICENSE
 ```
 
 ## Run locally
 
-This is a static site. Serve the project folder over HTTP so the map can load `asia.geojson` and `data/BR.csv`.
+Serve the folder over HTTP so the map can load the GeoJSON and birth-rate CSV.
 
 ```bash
 python3 -m http.server 8000
@@ -130,7 +134,7 @@ See [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md).
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE).
+MIT License. See [LICENSE](LICENSE).
 
 ## Security
 
