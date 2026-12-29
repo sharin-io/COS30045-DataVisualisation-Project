@@ -99,6 +99,25 @@ Population:
 - CSV and GeoJSON for the analysis extracts
 - GitHub for version control
 
+## Development process
+
+1. Initial setup
+   - Collected and organised the OECD, World Bank, and related source tables into CSV extracts
+   - Built the landing-page layout and linked analysis pages
+
+2. Visualization development
+   - Implemented the heatmap, gender charts, population chart, and birth-rate map in D3.js
+   - Encoded the health and demographic measures for country and year comparison
+
+3. Interactivity
+   - Added tooltips, hover states, year controls, map zoom, and country search
+
+4. Data and map fixes
+   - Reconstructed missing Singapore and Malaysia boundaries in the GeoJSON
+   - Joined birth-rate values to map features and handled missing life-expectancy cells
+
+The original notes also listed cross-device testing and large-dataset performance work. Those checks are not documented in this repository, so they are left out of the completion claims.
+
 ## File structure
 
 ```
